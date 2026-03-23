@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palm Beach Shutters and Shades</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS Styles --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #c0392b;
+            --light-bg: #f9f9f9;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Nav */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('./image/hero.jpg') no-repeat center center/cover;
+            height: 700px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            margin-top: 0px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #a93226;
+        }
+
+        /* Product Gallery */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 50px 0 30px;
+            color: var(--primary-color);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            background: var(--white);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .view-more {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 50px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            margin: 20px;
+        }
+
+        .stat-box h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #ecf0f1;
+        }
+
+        /* About Us */
+        .about-section {
+            background-color: var(--light-bg);
+            padding: 60px 0;
+        }
+
+        .about-flex {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-img img {
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 60px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .contact-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .contact-info-box {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .contact-info-box ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info-box i {
+            margin-right: 10px;
+            color: var(--accent-color);
+            width: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #ccc;
+            padding: 40px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            color: #fff;
+            margin-right: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* --- Live Chat Widget --- */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chat-btn {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            display: none;
+            width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            flex-direction: column;
+        }
+
+        .chat-box.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .close-chat {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .chat-messages {
+            height: 200px;
+            padding: 15px;
+            background: #f9f9f9;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input-area input {
+            border: none;
+            padding: 10px;
+            flex: 1;
+        }
+
+        .chat-input-area button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Mobile menu toggle logic would go here */
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-flex {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                Serving all of South Florida and the Treasure Coast | Call: <a href="tel:561.285.4700">561.285.4700</a>
+            </div>
+        </div>
+        <nav class="container nav-bar">
+            <div class="logo">
+                <img src="https://palmbeachshuttersandshades.com/wp-content/uploads/2023/03/PWin-main-file-2.png" class="main-logo img-fluid" style="width: 40%;height: 40$;">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#products">Product Gallery</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#">Locations</a></li>
+                <li><a href="#" class="btn" style="padding: 8px 15px; font-size: 0.9rem;">Sales & Promotions</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>We bring the showroom to your home</h1>
+            <p>Our expertise will help you create the finishing touch your home deserves.</p>
+            <a href="#contact" class="btn">Request a consultation</a>
+        </div>
+    </section>
+
+    <!-- Product Gallery -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Product Gallery</h2>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://palmbeachshuttersandshades.com/wp-content/uploads/2023/01/product_shade.jpg" alt="Shades">
+                    <div class="product-info">
+                        <h3>Shades</h3>
+                        <a href="#" class="view-more">View more &rarr;</a>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://palmbeachshuttersandshades.com/wp-content/uploads/2023/01/product_drapes.jpg" alt="Drapes">
+                    <div class="product-info">
+                        <h3>Drapes</h3>
+                        <a href="#" class="view-more">View more &rarr;</a>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://palmbeachshuttersandshades.com/wp-content/uploads/2023/01/blinds-1.jpg" alt="Blinds">
+                    <div class="product-info">
+                        <h3>Blinds</h3>
+                        <a href="#" class="view-more">View more &rarr;</a>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="https://palmbeachshuttersandshades.com/wp-content/uploads/2023/01/product_gallery_03.jpg" alt="Shutters">
+                    <div class="product-info">
+                        <h3>Shutters</h3>
+                        <a href="#" class="view-more">View more &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <i class="fas fa-clock fa-2x"></i>
+                    <h2>24-48 hrs</h2>
+                    <p>Service Call Turn Around Time</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-hard-hat fa-2x"></i>
+                    <h2>51</h2>
+                    <p>Active Projects</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-flex">
+                <div class="about-text">
+                    <p>The Dicembrino family has a heritage in design and upholstery. Originally from Palermo Sicily, our aunt was a clothing designer in NY and our uncle specializes in custom furniture and window treatments for Palm Beach Island.</p>
+                    <br>
+                    <p>We are proud to be continuing their legacy of fine craftsmanship. We bring the showroom to your home offering a wide variety of quality products from local, national and worldwide manufacturers with expert installation.</p>
+                    <br>
+                    <p>We provide everything from custom roller, solar, banded, roman shades, blinds, Plantation shutters to beautiful drapes and panels. We look forward to working with you to add the finishing touches your home or office deserves.</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://palmbeachshuttersandshades.com/wp-content/uploads/2023/01/banner_03.jpg" alt="About Us Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3>Send a Message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea rows="5" placeholder="Your Message" required></textarea>
+                        <button type="submit">Send Now</button>
+                    </form>
+                </div>
+                <div class="contact-info-box">
+                    <h3>Contact Information</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> West Palm Beach, FL</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:561.285.4700">561.285.4700</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:info@palmbeachshuttersandshades.com">info@palmbeachshuttersandshades.com</a></li>
+                    </ul>
+                    <br>
+                    <h4>Live Chat Option</h4>
+                    <p>Click the chat button at the bottom right corner to speak with us instantly!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="https://palmbeachshuttersandshades.com/wp-content/uploads/2023/03/PWin-main-file-2.png" class="main-logo img-fluid" style="width: 30%;height: 30$;">
+                    <p>Bringing top quality products, service and installation to your home.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sitemap</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Product Gallery</a></li>
+                        <li><a href="#">Design Gallery</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Social Media</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.facebook.com/pbshuttersandshades"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Palm Beach Shutters and Shades. All rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                Palm Beach Support
+                <button class="close-chat" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message">Hello! How can we help you today?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="chat-btn" onclick="toggleChat()">
+            <i class="fas fa-comment-dots" id="chatIcon"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // --- Live Chat Logic ---
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messageText = input.value.trim();
+            
+            if (messageText !== "") {
+                addMessage(messageText, 'user');
+                input.value = "";
+
+                // Simulate automated response
+                setTimeout(() => {
+                    addMessage("Thank you for your message! A representative from Palm Beach Shutters will respond shortly.", 'bot');
+                }, 1000);
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            
+            // Style user messages slightly differently if desired
+            if (sender === 'user') {
+                messageDiv.style.background = '#c0392b';
+                messageDiv.style.color = 'white';
+                messageDiv.style.marginLeft = '20px';
+            }
+            
+            messageDiv.innerText = text;
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+
+        // --- Contact Form Logic (Basic) ---
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you for contacting us! We will get back to you shortly.");
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
